@@ -1,46 +1,46 @@
-name: "Estrutura de diretórios e arquivos"
+# Nome do workflow que aparece na interface do GitHub Actions
+name: "Lab 01 - Estrutura de Diretórios e Arquivos"
 
+# Define quando o workflow será executado
 on:
-  push:
-    branches: [ main ]
-  workflow_dispatch:
+  push:                    # Executa quando houver push
+    branches: [ main ]     # Apenas na branch main
+  workflow_dispatch:       # Permite execução manual pela interface
 
+# Variáveis de ambiente globais do workflow
 env:
-  NODE_VERSION: '18'
+  NODE_VERSION: '18'       # Disponível em todos os jobs e steps
 
+# Define os trabalhos (jobs) que serão executados
 jobs:
-  demonstrativo-estrutura:
-    name: "demonstrar Estrutura basica"
-    runs-on: "ubuntu-latest"
-
+  demonstrar-estrutura:                  # ID único do job
+    name: "Demonstrar Estrutura Básica"  # Nome exibido na interface
+    runs-on: ubuntu-latest               # Sistema operacional do runner
+    
+    # Lista de etapas (steps) executadas sequencialmente
     steps:
-      - name: Checkout do Código
-        uses: actions/checkout@v4 
-
+      # Step 1: Faz checkout do código do repositório
+      - name: Checkout do código
+        uses: actions/checkout@v4        # Usa action pré-construída
+      
+      # Step 2: Lista arquivos no diretório .github/workflows
       - name: Mostrar estrutura .github/workflows
-        run: |
-          echo " == Estrutura de diretórios e arquivos .github/workflows == "
-          ls -la .github/workflows
-            echo ""
-            echo "total de workflows: $ (ls -l .github/workflows | wc -l)"
-
+        run: |                           # Executa comandos shell
+          echo "=== ESTRUTURA DO DIRETÓRIO .github/workflows ==="
+          ls -la .github/workflows/
+          echo ""
+          echo "Total de workflows: $(ls -1 .github/workflows/*.y*ml 2>/dev/null | wc -l)"
+      
+      # Step 3: Mostra os 3 elementos obrigatórios de um workflow
       - name: Elementos obrigatórios do workflow
         run: |
-          echo " == Elementos obrigatórios == "
-          echo " 1. name: Nome do workflow"
-          echo " 2. on: Evento que dispara o workflow"
-          echo " 3. jobs: Definição dos  trabalhos a serem executado" 
-          echo " 4. runs-on: Ambiente onde o ambiente será executado"
-          echo " 5.steps: Passos individuais dentro de um job"
-          echo ""
-          echo "Total de elemetntos obrigatórios: 5"
-
+          echo "=== ELEMENTOS OBRIGATÓRIOS ==="
+          echo "1. name: Nome do workflow"
+          echo "2. on: Eventos de trigger (push, workflow_dispatch)"
+          echo "3. jobs: Tarefas a executar"
+      
+      # Step 4: Demonstra uso de variáveis e contextos do GitHub
       - name: Variáveis e contextos
         run: |
-          echo "== VARIÁVEIS E CONTEXTO == "
-          echo "Variáveis env: ${{ env.NODE_VERSION }}"
-          echo "1. env: definição de variaveis de ambiente"
-          echo "2. contextos: acesso a informações  do workflow, job, runner, etc. "
-          echo ""
-          echo " Total de variaveis e contextos: 2"
-
+          echo "=== VARIÁVEIS E CONTEXTOS ==="
+          echo "Variável env: ${{ env.NODE_VERSION }}"      # Acessa variável de ambiente
